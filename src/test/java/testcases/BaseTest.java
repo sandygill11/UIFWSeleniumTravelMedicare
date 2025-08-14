@@ -16,6 +16,7 @@ import org.testng.annotations.BeforeSuite;
 
 import com.aventstack.extentreports.MediaEntityBuilder;
 
+import managers.DriverManager;
 import utils.BaseUtils;
 import utils.ReportUtils;
 
@@ -35,7 +36,8 @@ public class BaseTest {
 
 		switch (browser.toLowerCase()) {
 		case "chrome":
-			driver = new ChromeDriver();
+			DriverManager.setDriver(new ChromeDriver());
+			// driver = new ChromeDriver();
 			break;
 
 		case "firefox":
@@ -58,9 +60,9 @@ public class BaseTest {
 		}
 
 		ReportUtils.getLog().info(browser + " was successfully launched !!");
-		driver.manage().window().maximize();
+		DriverManager.getDriver().manage().window().maximize();
 		ReportUtils.getLog().info("Window is maximised");
-		driver.navigate().to(BaseUtils.getConfigValue("url"));
+		DriverManager.getDriver().navigate().to(BaseUtils.getConfigValue("url"));
 		ReportUtils.getLog().info("Url launched : " + BaseUtils.getConfigValue("url"));
 	}
 
@@ -79,7 +81,7 @@ public class BaseTest {
 			ReportUtils.getLog().skip("Test skipped");
 		}
 
-		driver.quit();
+		DriverManager.quitDriver();
 		ReportUtils.getLog().info("Browser closed");
 	}
 

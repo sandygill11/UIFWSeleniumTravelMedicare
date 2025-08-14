@@ -5,9 +5,9 @@ import org.openqa.selenium.WebDriver;
 
 public class CommonMenuPageLinks extends BasePage {
 
-	public CommonMenuPageLinks(WebDriver driver) {
-		super(driver);
-	}
+//	public CommonMenuPageLinks(WebDriver driver) {
+//		super(driver);
+//	}
 
 	private By Enquiry_Xpath = By.xpath("//*[@id='navbarSupportedContent']/ul/li[2]/a");
 

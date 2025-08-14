@@ -2,6 +2,7 @@ package pageclasses;
 
 import org.openqa.selenium.WebDriver;
 
+import managers.DriverManager;
 import utils.PageActions;
 import utils.ReportUtils;
 
@@ -9,9 +10,14 @@ public class BasePage {
 	protected PageActions pageActions;
 	protected WebDriver driver;
 
-	public BasePage(WebDriver driver) {
-		this.driver = driver;
-		pageActions = new PageActions(driver);
+//	public BasePage(WebDriver driver) {
+//		this.driver = driver;
+//		pageActions = new PageActions(DriverManager.getDriver());
+//	}
+
+	public BasePage() {
+		this.driver = DriverManager.getDriver();
+		pageActions = new PageActions(DriverManager.getDriver());
 	}
 
 	public String getCurrentUrl() {

@@ -11,10 +11,10 @@ public class EnquiryTest extends BaseTest {
 	@Test
 	public void enquiryHeadingTest() {
 
-		CommonMenuPageLinks pageLinks = new CommonMenuPageLinks(driver);
+		CommonMenuPageLinks pageLinks = new CommonMenuPageLinks();
 		pageLinks.clickEnqiry();
 
-		EnquiryPage ep = new EnquiryPage(driver);
+		EnquiryPage ep = new EnquiryPage();
 
 		String actualHeading = ep.getEnquiryHeading();
 		String expectedHeading = "Enquiry with Us";

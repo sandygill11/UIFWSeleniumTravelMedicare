@@ -2,16 +2,16 @@
 <testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2025-08-02T13:16:55 EDT" name="Default suite" finished-at="2025-08-02T13:17:21 EDT" duration-ms="25723">
+  <suite started-at="2025-08-13T19:39:10 EDT" name="Default suite" finished-at="2025-08-13T19:39:44 EDT" duration-ms="33643">
     <groups>
     </groups>
-    <test started-at="2025-08-02T13:16:55 EDT" name="Default test" finished-at="2025-08-02T13:17:21 EDT" duration-ms="25723">
+    <test started-at="2025-08-13T19:39:10 EDT" name="Default test" finished-at="2025-08-13T19:39:44 EDT" duration-ms="33643">
       <class name="testcases.EnquiryTest">
-        <test-method is-config="true" signature="init()[pri:0, instance:testcases.EnquiryTest@747ddf94]" started-at="2025-08-02T13:16:55 EDT" name="init" finished-at="2025-08-02T13:16:55 EDT" duration-ms="273" status="PASS">
+        <test-method is-config="true" signature="init()[pri:0, instance:testcases.EnquiryTest@747ddf94]" started-at="2025-08-13T19:39:10 EDT" name="init" finished-at="2025-08-13T19:39:10 EDT" duration-ms="282" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- init -->
-        <test-method is-config="true" signature="initBrowserDriver(java.lang.reflect.Method)[pri:0, instance:testcases.EnquiryTest@747ddf94]" started-at="2025-08-02T13:16:55 EDT" name="initBrowserDriver" finished-at="2025-08-02T13:17:07 EDT" duration-ms="11606" status="PASS">
+        <test-method is-config="true" signature="initBrowserDriver(java.lang.reflect.Method)[pri:0, instance:testcases.EnquiryTest@747ddf94]" started-at="2025-08-13T19:39:10 EDT" name="initBrowserDriver" finished-at="2025-08-13T19:39:24 EDT" duration-ms="13972" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -22,11 +22,11 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- initBrowserDriver -->
-        <test-method signature="enquiryHeadingTest()[pri:0, instance:testcases.EnquiryTest@747ddf94]" started-at="2025-08-02T13:17:07 EDT" name="enquiryHeadingTest" finished-at="2025-08-02T13:17:21 EDT" duration-ms="13966" status="PASS">
+        <test-method signature="enquiryHeadingTest()[pri:0, instance:testcases.EnquiryTest@747ddf94]" started-at="2025-08-13T19:39:24 EDT" name="enquiryHeadingTest" finished-at="2025-08-13T19:39:44 EDT" duration-ms="19528" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- enquiryHeadingTest -->
-        <test-method is-config="true" signature="endTest(org.testng.ITestResult)[pri:0, instance:testcases.EnquiryTest@747ddf94]" started-at="2025-08-02T13:17:21 EDT" name="endTest" finished-at="2025-08-02T13:17:21 EDT" duration-ms="116" status="PASS">
+        <test-method is-config="true" signature="endTest(org.testng.ITestResult)[pri:0, instance:testcases.EnquiryTest@747ddf94]" started-at="2025-08-13T19:39:44 EDT" name="endTest" finished-at="2025-08-13T19:39:44 EDT" duration-ms="104" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -37,7 +37,7 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- endTest -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:testcases.EnquiryTest@747ddf94]" started-at="2025-08-02T13:17:21 EDT" name="tearDown" finished-at="2025-08-02T13:17:21 EDT" duration-ms="449" status="PASS">
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:testcases.EnquiryTest@747ddf94]" started-at="2025-08-13T19:39:44 EDT" name="tearDown" finished-at="2025-08-13T19:39:44 EDT" duration-ms="458" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->

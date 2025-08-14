@@ -5,10 +5,12 @@ import org.openqa.selenium.WebDriver;
 
 public class EnquiryPage extends BasePage {
 
-	public EnquiryPage(WebDriver driver) {
-		super(driver);
-		// TODO Auto-generated constructor stub
-	}
+
+//
+//	public EnquiryPage(WebDriver driver) {
+//		super(driver);
+//		// TODO Auto-generated constructor stub
+//	}
 
 	By Enquiry_Xpath = By.xpath("//*[@id='page-content']/div/div/div/form/span[2]");
 

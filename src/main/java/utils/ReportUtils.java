@@ -19,7 +19,8 @@ public class ReportUtils {
 
 		String time = String.valueOf(LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MM-yyy hh.mm.ss a")));
 
-		spark = new ExtentSparkReporter("target/AutomationReport_" + time + ".html");
+		//spark = new ExtentSparkReporter("target/AutomationReport_" + time + ".html");
+		spark = new ExtentSparkReporter("target/AutomationReport.html");
 
 		extent = new ExtentReports();
 		extent.attachReporter(spark);
