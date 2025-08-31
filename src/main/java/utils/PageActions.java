@@ -38,6 +38,19 @@ public class PageActions {
 		}
 	}
 
+	public String typeData(By locator, String text, String elementName) {
+		try {
+			WebElement element = waitUtils.waitForElementVisible(locator);
+			element.clear();
+			element.sendKeys(text);
+			ReportUtils.getLog().info("Entered '" + text + "' in " + elementName);
+			return text;
+		} catch (Exception e) {
+			ReportUtils.getLog().fail("Failed to type in " + elementName + " due to: " + e.getMessage());
+			throw e;
+		}
+	}
+
 	public String getText(By locator, String elementName) {
 		try {
 			WebElement element = waitUtils.waitForElementVisible(locator);

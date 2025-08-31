@@ -13,14 +13,16 @@ public class ReportUtils {
 
 	public static ExtentSparkReporter spark;
 	public static ExtentReports extent;
-	public static ExtentTest log;
+	// public static ExtentTest log;
+
+	private static final ThreadLocal<ExtentTest> log = new ThreadLocal<>();
 
 	public static ExtentReports initReport() throws IOException {
 
 		String time = String.valueOf(LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MM-yyy hh.mm.ss a")));
 
-		//spark = new ExtentSparkReporter("target/AutomationReport_" + time + ".html");
-		spark = new ExtentSparkReporter("target/AutomationReport.html");
+		spark = new ExtentSparkReporter("target/AutomationReport_" + time + "html");
+		// spark = new ExtentSparkReporter("target/AutomationReport.html");
 
 		extent = new ExtentReports();
 		extent.attachReporter(spark);
@@ -38,12 +40,17 @@ public class ReportUtils {
 	}
 
 	public static void createTest(String methodName) {
-		log = extent.createTest(methodName);
+		// log = extent.createTest(methodName);
+		log.set(extent.createTest(methodName));
 
 	}
 
 	public static ExtentTest getLog() {
-		return log;
+		return log.get();
+	}
+
+	public static synchronized void removeTest() {
+		log.remove();
 	}
 
 }

@@ -14,7 +14,8 @@ public class WaitUtils {
 	private WebDriverWait wait;
 
 	public WaitUtils(WebDriver driver) {
-		this.wait = new WebDriverWait(driver, Duration.ofSeconds(15)); // You can parameterize timeout
+		this.wait = new WebDriverWait(driver, Duration.ofSeconds(15)); // You can parameterize
+																		// timeout
 	}
 
 	public WebElement waitForElementVisible(By locator) {

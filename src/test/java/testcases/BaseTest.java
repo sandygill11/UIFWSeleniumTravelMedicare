@@ -1,7 +1,12 @@
 package testcases;
 
+import org.testng.annotations.AfterMethod;
+import org.testng.Assert;
 import java.io.IOException;
 import java.lang.reflect.Method;
+import java.sql.SQLException;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -9,6 +14,7 @@ import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.safari.SafariDriver;
 import org.testng.ITestResult;
+import org.testng.SkipException;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeMethod;
@@ -18,7 +24,9 @@ import com.aventstack.extentreports.MediaEntityBuilder;
 
 import managers.DriverManager;
 import utils.BaseUtils;
+import utils.DBUtils;
 import utils.ReportUtils;
+import utils.TestDataHolder;
 
 public class BaseTest {
 	WebDriver driver;
@@ -29,8 +37,10 @@ public class BaseTest {
 	}
 
 	@BeforeMethod
-	public void initBrowserDriver(Method method) throws IOException {
+	public void initBrowserDriver(Method method) throws IOException, SQLException {
 
+		DBUtils.establishConnection();
+		TestDataHolder.setTestData(getDataMap(method));
 		ReportUtils.createTest(method.getName());
 		String browser = BaseUtils.getConfigValue("browser");
 
@@ -41,17 +51,18 @@ public class BaseTest {
 			break;
 
 		case "firefox":
-			driver = new FirefoxDriver();
-
+			DriverManager.setDriver(new FirefoxDriver());
+			// driver = new FirefoxDriver();
 			break;
 
 		case "edge":
-			driver = new EdgeDriver();
-
+			DriverManager.setDriver(new EdgeDriver());
+			// driver = new EdgeDriver();
 			break;
 
 		case "safari":
-			driver = new SafariDriver();
+			DriverManager.setDriver(new SafariDriver());
+			// driver = new SafariDriver();
 			break;
 
 		default:
@@ -83,11 +94,41 @@ public class BaseTest {
 
 		DriverManager.quitDriver();
 		ReportUtils.getLog().info("Browser closed");
+		ReportUtils.removeTest();
+		TestDataHolder.clear();
+		DBUtils.closeConnection();
 	}
 
 	@AfterSuite
 	protected void tearDown() {
 		ReportUtils.generateReport();
+	}
+
+	public synchronized Map<String, String> getDataMap(Method method) throws SQLException {
+
+		String testData = DBUtils.getTestDataForMethod(method.getName());
+
+		if (testData == null || testData.isEmpty()) {
+			throw new SkipException("no data is available for this test case : " + method.getName());
+		}
+
+		String[] keyValuePairs = testData.split("\\|");
+
+		Map<String, String> testDataMap = new HashMap<>();
+
+		for (String pair : keyValuePairs) {
+			String[] entry = pair.split(":");
+
+			if (entry.length == 2 && !entry[0].trim().isEmpty() && !entry[1].trim().isEmpty()) {
+				testDataMap.put(entry[0].trim(), entry[1].trim());
+			} else {
+				throw new SkipException("Invalid test data format. " + "Expected 'key : value', but found: " + pair);
+			}
+
+		}
+
+		return testDataMap;
+
 	}
 
 }
